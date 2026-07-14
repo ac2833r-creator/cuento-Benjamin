@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Misterio del Bosque - Cuento Adaptado de Alta Accesibilidad</title>
+    <!-- Tailwind CSS para diseño adaptable, moderno y de alto contraste -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconografía interactiva de accesibilidad física -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Outfit', 'Arial', sans-serif;
+        }
+        /* Estilos de enfoque para simular barrido de pulsador externo (Switch) */
+        .pulsar-highlight {
+            outline: 8px solid #F59E0B !important;
+            box-shadow: 0 0 0 12px rgba(245, 158, 11, 0.6) !important;
+            animation: pulse-border 1.5s infinite;
+        }
+        @keyframes pulse-border {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-sky-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-blue-800 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-2 rounded-lg text-blue-800 font-bold text-lg tracking-wider">
+                    Iplacex <span class="text-[10px] block text-slate-500 font-normal leading-none text-center">enovus</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight uppercase">El Misterio del Bosque</h1>
+                    <p class="text-xs text-blue-200">Recurso Didáctico Digital Adaptado para la Diversidad (Caso: Benjamín)</p>
+                </div>
+            </div>
+            <!-- Indicación de controles físicos y pulsadores -->
+            <div class="px-3 py-1.5 rounded-lg text-xs bg-blue-900/50 text-blue-100 font-medium border border-blue-700 flex items-center gap-2">
+                <i class="fa-solid fa-keyboard text-amber-400"></i>
+                <span>Atajos: <kbd class="bg-blue-800 px-1.5 py-0.5 rounded shadow">Espacio</kbd> o <kbd class="bg-blue-800 px-1.5 py-0.5 rounded shadow">Enter</kbd></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-6xl mx-auto w-full px-4 py-6 space-y-6">
+
+        <section class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 border border-amber-200">
+                        <i class="fa-solid fa-universal-access text-amber-600"></i> CONFIGURACIÓN TÉCNICA
+                    </span>
+                    <p class="text-xs text-slate-500">Ajusta los parámetros para adaptar la experiencia a Benjamín.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <!-- Toggle de Audio descripción -->
+                    <button id="btn-voice" onclick="toggleVoice()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-volume-high"></i> <span id="lbl-voice">Voz: Activada (TTS)</span>
+                    </button>
+                    <!-- Toggle de Modo Pulsador -->
+                    <button id="btn-scanning" onclick="toggleScanning()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-toggle-off"></i> <span id="lbl-scanning">Modo Pulsador (Inactivo)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel de Personalización de Voz Latinoamericana -->
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+                <div>
+                    <label for="voice-select" class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        <i class="fa-solid fa-language text-blue-600"></i> Voz en Español Latino:
+                    </label>
+                    <select id="voice-select" onchange="testVoiceSelection()" class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs font-medium focus:ring-1 focus:ring-blue-500">
+                        <option value="">Cargando voces del sistema...</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="range-pitch" class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        <i class="fa-solid fa-music text-blue-600"></i> Expresividad (Tono base):
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input type="range" id="range-pitch" min="0.6" max="1.4" step="0.1" value="1" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        <span id="val-pitch" class="text-xs font-bold text-slate-500">1.0</span>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        <i class="fa-solid fa-circle-play text-blue-600"></i> Probar Voz:
+                    </label>
+                    <button onclick="playExpressiveDemo()" class="w-full py-1.5 px-3 bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-bold rounded transition flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-headphones"></i> Escuchar Prueba Expresiva
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-b from-sky-400 via-sky-300 to-indigo-500 rounded-2xl p-6 md:p-10 text-white shadow-xl min-h-[580px] flex flex-col justify-between relative overflow-hidden border-4 border-white/60">
+            
+            <!-- Decoraciones de fondo (Nubes del Cuento) -->
+            <div class="absolute top-10 left-10 text-white/20 text-6xl pointer-events-none">
+                <i class="fa-solid fa-cloud"></i>
+            </div>
+            <div class="absolute top-24 right-20 text-white/10 text-8xl pointer-events-none">
+                <i class="fa-solid fa-cloud"></i>
+            </div>
+
+            <!-- Header interno del juego -->
+            <div class="flex justify-between items-center z-10 bg-blue-900/40 backdrop-blur-sm p-3 rounded-xl border border-white/10">
+                <span class="text-yellow-300 font-bold tracking-wider text-xs uppercase flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> EL MISTERIO DEL BOSQUE CON LEO EL OSO
+                </span>
+                <div class="flex items-center gap-2 bg-black/30 px-3 py-1.5 rounded-full text-xs font-semibold">
+                    <i class="fa-solid fa-map text-sky-200"></i>
+                    <span id="game-progress-text" class="text-sky-100 font-bold">Inicio</span>
+                </div>
+            </div>
+
+            <!-- Cuerpo Central de Juego -->
+            <div class="my-6 flex flex-col md:flex-row items-center gap-6 md:gap-8 z-10">
+                
+                <!-- Ilustración Vectorial / Pictograma de Alta Visibilidad de la Escena -->
+                <div class="w-full md:w-2/5 flex flex-col items-center gap-4">
+                    <div id="game-picto" class="w-52 h-52 md:w-60 md:h-60 bg-white rounded-2xl flex items-center justify-center shadow-lg border-4 border-yellow-300 transition-all duration-300 overflow-hidden">
+                        <!-- Las imágenes vectoriales personalizadas se insertan dinámicamente aquí -->
+                    </div>
+                    
+                    <!-- Panel de Audio-Lectura Integrada -->
+                    <div class="bg-blue-950/80 rounded-xl p-2.5 flex items-center justify-center gap-3 w-full border border-white/20">
+                        <button onclick="speakCurrentScene()" class="w-10 h-10 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 flex items-center justify-center transition shadow-md" title="Escuchar Escena">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <button onclick="pauseSpeech()" class="w-10 h-10 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center justify-center transition shadow-md" title="Pausar Voz">
+                            <i class="fa-solid fa-pause"></i>
+                        </button>
+                        <span class="text-xs text-sky-200 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-volume-high"></i> Audio-Lector
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Narración del Cuento -->
+                <div class="w-full md:w-3/5 space-y-4">
+                    <div id="game-narrative-container" class="bg-blue-950/70 p-5 md:p-6 rounded-xl border border-sky-300/30 min-h-[180px] flex flex-col justify-center">
+                        <p id="game-narrative" class="text-lg md:text-xl font-medium leading-relaxed text-white">
+                            Cargando la aventura...
+                        </p>
+                    </div>
+                    <p id="game-subtext" class="text-xs text-sky-100 font-semibold bg-indigo-950/80 p-2.5 rounded-lg border border-indigo-700/50 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-yellow-300"></i>
+                        <span>Usa tu Trackball o tu Switch (Pulsador) para guiarte por la historia.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Opciones de Interacción de Alta Accesibilidad -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 z-10" id="game-options">
+                <!-- Los botones dinámicos gigantes se insertan aquí -->
+            </div>
+
+        </section>
+
+        <section class="bg-white rounded-xl p-5 border border-slate-200 space-y-4 shadow-sm">
+            <h3 class="text-slate-900 font-bold text-sm uppercase flex items-center gap-2">
+                <i class="fa-solid fa-compass-drafting text-blue-600"></i> TEMAS DE DISEÑO Y ACCESIBILIDAD DESARROLLADOS:
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-100 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-blue-600"></span> 1. Interacción Física Simplificada
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Botones gigantes, alto contraste y gran espaciado de selección que reducen la necesidad de motricidad fina, permitiendo el control óptimo a través de **Mouse Trackball** u otros soportes mecánicos de anclaje.
+                    </p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-100 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> 2. Selección Asistida (Switch/Pulsador)
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        La habilitación del **"Modo Pulsador"** inicia un barrido de opciones en pantalla (borde amarillo). Permite realizar selecciones utilizando un único switch externo emulado a través de la tecla **Espacio** o **Enter**.
+                    </p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-lg border border-slate-100 space-y-2">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> 3. Representación Multimodal
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Uso de la síntesis de voz nativa (*Text-to-Speech*) con modulación adaptada para exclamaciones e interrogaciones. Combina audio y pictogramas grandes para apoyar de forma completa el proceso de comprensión del cuento.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs mt-auto border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 space-y-1">
+            <p>© 2026 Escuela de Educación - Taller de Examen Final de TIC Aplicadas a la Diversidad.</p>
+            <p class="text-slate-600">Desarrollado para uso exclusivo escolar y fomento de la autonomía independiente.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Variables de estado del cuento "El Misterio del Bosque"
+        let voiceActive = true;
+        let scanningActive = false;
+        let activeScanIndex = 0;
+        let scanInterval = null;
+        let currentSceneKey = 'inicio';
+        
+        // Almacenamiento de voces cargadas en el navegador
+        let systemVoices = [];
+
+        // Diseños Vectoriales (SVG) dedicados con Leo el Oso y otros elementos
+        const svgs = {
+            leoOso: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <circle cx="50" cy="50" r="46" fill="#7DD3FC" /> <!-- Fondo azul cielo -->
+                <circle cx="28" cy="30" r="12" fill="#8D6E63" /> <!-- Oreja Izquierda -->
+                <circle cx="28" cy="30" r="6" fill="#FF8A80" />
+                <circle cx="72" cy="30" r="12" fill="#8D6E63" /> <!-- Oreja Derecha -->
+                <circle cx="72" cy="30" r="6" fill="#FF8A80" />
+                <circle cx="50" cy="55" r="30" fill="#8D6E63" /> <!-- Cabeza del Oso -->
+                <ellipse cx="50" cy="65" rx="16" ry="11" fill="#D7CCC8" /> <!-- Hocico -->
+                <ellipse cx="50" cy="60" rx="6" ry="4" fill="#212121" /> <!-- Nariz -->
+                <circle cx="38" cy="48" r="4.5" fill="#212121" /> <!-- Ojo Izquierdo -->
+                <circle cx="36" cy="46" r="1.5" fill="#FFFFFF" />
+                <circle cx="62" cy="48" r="4.5" fill="#212121" /> <!-- Ojo Derecho -->
+                <circle cx="60" cy="46" r="1.5" fill="#FFFFFF" />
+                <path d="M 44,68 Q 50,73 56,68" stroke="#212121" stroke-width="2.5" fill="none" stroke-linecap="round" /> <!-- Sonrisa -->
+                <polygon points="30,28 70,28 64,18 36,18" fill="#4CAF50" /> <!-- Sombrero de Explorador -->
+                <rect x="33" y="24" width="34" height="4" fill="#2E7D32" rx="1" />
+            </svg>`,
+            caminoBloqueado: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#BAE6FD" />
+                <path d="M 0,90 Q 50,80 100,90 L 100,100 L 0,100 Z" fill="#81C784" /> <!-- Pasto -->
+                <polygon points="20,85 10,40 30,40" fill="#2E7D32" /> <!-- Árbol 1 -->
+                <polygon points="80,85 70,35 90,35" fill="#1B5E20" /> <!-- Árbol 2 -->
+                <!-- Tronco caído bloqueando el paso -->
+                <rect x="15" y="70" width="70" height="14" rx="4" transform="rotate(8 50 70)" fill="#5D4037" />
+                <path d="M 18,74 L 18,80 M 35,72 L 35,78 M 60,75 L 60,81" stroke="#3E2723" stroke-width="2" />
+                <circle cx="50" cy="30" r="12" fill="#FFF176" opacity="0.8" /> <!-- Sol del cuento -->
+            </svg>`,
+            rioBrillante: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#E0F2FE" />
+                <!-- Río de agua -->
+                <path d="M 0,50 Q 25,35 50,50 T 100,50 L 100,90 L 0,90 Z" fill="#38BDF8" />
+                <!-- Puente de madera -->
+                <rect x="35" y="25" width="30" height="60" fill="#8D6E63" rx="2" transform="rotate(45 50 50)" />
+                <rect x="40" y="25" width="4" height="60" fill="#5D4037" transform="rotate(45 50 50)" />
+                <rect x="56" y="25" width="4" height="60" fill="#5D4037" transform="rotate(45 50 50)" />
+                <!-- Pez saltando -->
+                <path d="M 20,45 C 25,30 35,35 38,42 C 40,46 38,52 30,48 Z" fill="#F59E0B" />
+                <polygon points="20,45 12,38 15,45 12,52" fill="#D97706" />
+                <circle cx="32" cy="40" r="1.5" fill="white" />
+            </svg>`,
+            cuevaSusurra: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#1E293B" />
+                <!-- Entrada de cueva -->
+                <path d="M 15,90 C 15,20 85,20 85,90 Z" fill="#475569" />
+                <!-- Murciélago volando -->
+                <path d="M 30,40 Q 40,30 50,42 Q 60,30 70,40 Q 50,55 30,40 Z" fill="#0F172A" />
+                <!-- Nido brillante -->
+                <ellipse cx="50" cy="80" rx="18" ry="8" fill="#854D0E" />
+                <circle cx="50" cy="78" r="6" fill="#FDE047" opacity="0.8" /> <!-- Objeto brillante -->
+            </svg>`,
+            lupaDorada: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#F0FDFA" />
+                <!-- Hoja de fondo verde -->
+                <path d="M 20,70 Q 50,20 80,40 Q 50,80 20,70 Z" fill="#4ADE80" opacity="0.6" />
+                <!-- Lupa de explorador -->
+                <circle cx="45" cy="45" r="22" fill="#E0F2FE" stroke="#F59E0B" stroke-width="6" />
+                <rect x="60" y="60" width="8" height="28" rx="4" transform="rotate(-45 60 60)" fill="#78350F" />
+                <ellipse cx="38" cy="38" rx="8" ry="4" fill="white" opacity="0.6" transform="rotate(-30 38 38)" />
+            </svg>`,
+            llaveIncorrecta: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#FEF2F2" />
+                <!-- Llave de Oro -->
+                <circle cx="40" cy="40" r="14" fill="none" stroke="#F59E0B" stroke-width="5" />
+                <rect x="52" y="37" width="30" height="6" fill="#F59E0B" />
+                <rect x="68" y="43" width="6" height="10" fill="#F59E0B" />
+                <rect x="76" y="43" width="6" height="10" fill="#F59E0B" />
+                <!-- Cruz Roja de Error -->
+                <line x1="20" y1="20" x2="80" y2="80" stroke="#EF4444" stroke-width="10" stroke-linecap="round" opacity="0.75" />
+                <line x1="80" y1="20" x2="20" y2="80" stroke="#EF4444" stroke-width="10" stroke-linecap="round" opacity="0.75" />
+            </svg>`,
+            victoriaCelebracion: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#ECFDF5" />
+                <!-- Leo el Oso feliz con la Lupa -->
+                <circle cx="50" cy="62" r="25" fill="#8D6E63" />
+                <ellipse cx="50" cy="74" rx="12" ry="8" fill="#D7CCC8" />
+                <circle cx="42" cy="58" r="3" fill="#212121" />
+                <circle cx="58" cy="58" r="3" fill="#212121" />
+                <path d="M 46,74 Q 50,78 54,74" stroke="#212121" stroke-width="2" fill="none" />
+                <!-- Lupa en su mano -->
+                <circle cx="70" cy="50" r="12" fill="#E0F2FE" stroke="#F59E0B" stroke-width="3" />
+                <rect x="78" y="58" width="4" height="15" transform="rotate(-45 78 58)" fill="#78350F" />
+                <!-- Estrellas doradas flotando -->
+                <polygon points="50,12 53,18 60,18 55,22 57,28 50,24 43,28 45,22 40,18 47,18" fill="#FDE047" />
+                <polygon points="22,35 24,39 29,39 25,41 27,45 22,42 17,45 19,41 15,39 20,39" fill="#FDE047" />
+                <polygon points="78,32 80,36 85,36 81,38 83,42 78,39 73,42 75,38 71,36 76,36" fill="#FDE047" />
+            </svg>`,
+            reflexionMetacognicion: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#FFFDF2" />
+                <circle cx="50" cy="50" r="32" fill="#FDE047" stroke="#EAB308" stroke-width="4" />
+                <circle cx="38" cy="42" r="4.5" fill="#1E293B" />
+                <circle cx="62" cy="42" r="4.5" fill="#1E293B" />
+                <path d="M 34,58 Q 50,74 66,58" stroke="#1E293B" stroke-width="4.5" fill="none" stroke-linecap="round" /> <!-- Sonrisa Gigante -->
+                <circle cx="28" cy="54" r="5" fill="#FCA5A5" opacity="0.6" />
+                <circle cx="72" cy="54" r="5" fill="#FCA5A5" opacity="0.6" />
+            </svg>`,
+            finTrophy: `
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2">
+                <rect width="100" height="100" rx="15" fill="#FAF5FF" />
+                <!-- Trofeo de Oro -->
+                <rect x="35" y="76" width="30" height="8" rx="2" fill="#94A3B8" />
+                <polygon points="42,76 45,65 55,65 58,76" fill="#CBD5E1" />
+                <path d="M 28,30 L 72,30 C 72,55 58,65 50,65 C 42,65 28,55 28,30 Z" fill="#F59E0B" stroke="#D97706" stroke-width="2" />
+                <path d="M 28,35 C 18,35 18,50 28,50" fill="none" stroke="#F59E0B" stroke-width="4" />
+                <path d="M 72,35 C 82,35 82,50 72,50" fill="none" stroke="#F59E0B" stroke-width="4" />
+                <!-- Detalle de Estrella Central -->
+                <polygon points="50,38 52,43 57,43 53,46 55,51 50,48 45,51 47,46 43,43 48,43" fill="#FFFFFF" />
+            </svg>`
+        };
+
+        // Estructura de Escenas del Cuento con Voces, Textos y Diseños Vectoriales (SVG)
+        const storyData = {
+            inicio: {
+                progressText: "Introducción",
+                svg: svgs.leoOso,
+                narrative: "¡Hola! Te presento a mi gran amigo, Leo el Oso. Hoy exploraremos un bosque maravilloso cubierto por hojas de oro para resolver un gran misterio: ¡Encontrar la lupa perdida de los exploradores! ¿Qué te parece si comenzamos este viaje juntos?",
+                subtext: "Haz clic en el botón de abajo o espera el barrido visual si utilizas tu switch.",
+                options: [
+                    { text: "🌟 ¡EMPEZAR EL CUENTO!", target: "capitulo1", icon: "fa-circle-play" }
+                ]
+            },
+            capitulo1: {
+                progressText: "Capítulo 1: El Bosque",
+                svg: svgs.caminoBlocked || svgs.caminoBloqueado,
+                narrative: "Leo el Oso camina alegremente cantando bajo la sombra de los árboles gigantes. De pronto, se detiene y abre sus ojos con gran sorpresa: ¡Un árbol caído bloquea el camino de piedra! Para seguir buscando la lupa, ¿qué dirección tomamos?",
+                subtext: "Selecciona una opción con tu control o pulsador.",
+                options: [
+                    { text: "🌊 Cruzar el Río Brillante", target: "caminoRio", icon: "fa-water" },
+                    { text: "⛰️ Entrar en la Cueva que Susurra", target: "caminoCueva", icon: "fa-mountain" }
+                ]
+            },
+            caminoRio: {
+                progressText: "Capítulo 2: El Río",
+                svg: svgs.rioBrillante,
+                narrative: "¡Las aguas del Río Brillante reflejan hermosos destellos plateados! De pronto, un pez dorado saca su cabeza del agua y nos dice con una voz muy dulce: '¡Vi un objeto de metal brillante atrapado cerca de las tablas del puente de madera!'. ¿Hacia dónde nos dirigimos ahora?",
+                subtext: "Haz clic para continuar con la búsqueda.",
+                options: [
+                    { text: "🪵 Ir al puente de madera", target: "preguntaComprension", icon: "fa-bridge" }
+                ]
+            },
+            caminoCueva: {
+                progressText: "Capítulo 2: La Cueva",
+                svg: svgs.cuevaSusurra,
+                narrative: "¡Entramos con cuidado en la Cueva que Susurra! Unos simpáticos murciélagos nos guían usando un suave silbido. Su eco apunta directamente hacia un hermoso y brillante nido de hojas secas en el suelo de piedra. ¡Vamos a investigar qué hay allí!",
+                subtext: "Haz clic para ir a buscar dentro del nido.",
+                options: [
+                    { text: "🪺 Buscar en el nido de hojas", target: "preguntaComprension", icon: "fa-feather" }
+                ]
+            },
+            preguntaComprension: {
+                progressText: "Capítulo 3: El Hallazgo",
+                svg: svgs.lupaDorada,
+                narrative: "¡Allí está! Un destello asombroso brilla intensamente. Para ayudar a que Leo el Oso pueda examinar las plantas y las flores del bosque, ¿puedes identificar qué objeto acabamos de rescatar?",
+                subtext: "Selecciona el objeto correcto para avanzar en el cuento.",
+                options: [
+                    { text: "🔍 La lupa de explorador", target: "victoria", icon: "fa-magnifying-glass" },
+                    { text: "🔑 Una llave de oro antigua", target: "incorrecto", icon: "fa-key" }
+                ]
+            },
+            incorrecto: {
+                progressText: "Inténtalo de nuevo",
+                svg: svgs.llaveIncorrecta,
+                narrative: "¡Estuvimos muy cerca! Pero la llave de oro sirve para abrir cofres cerrados, y lo que Leo el Oso necesita es un lente de cristal para ver los detalles de la naturaleza. ¡Intentémoslo otra vez!",
+                subtext: "Selecciona el botón para volver a la pregunta.",
+                options: [
+                    { text: "🔄 Volver a intentar", target: "preguntaComprension", icon: "fa-rotate-left" }
+                ]
+            },
+            victoria: {
+                progressText: "¡Objetivo Logrado!",
+                svg: svgs.victoriaCelebracion,
+                narrative: "¡SÍ! ¡Encontraste la Lupa Mágica del Bosque! Leo el Oso está feliz de poder observar los detalles de las flores y de los pequeños insectos de la naturaleza gracias a tu ayuda en esta aventura.",
+                subtext: "¡Felicidades! Vamos a ver cómo te sientes ahora.",
+                options: [
+                    { text: "😊 ¿Cómo te sentiste hoy?", target: "metacognicion", icon: "fa-face-smile" }
+                ]
+            },
+            metacognicion: {
+                progressText: "Reflexión Emocional",
+                svg: svgs.reflexionMetacognicion,
+                narrative: "Hemos llegado al final de nuestra hermosa aventura en el bosque. Cuéntame con sinceridad: ¿cómo te sentiste hoy al leer, jugar y tomar decisiones?",
+                subtext: "Haz clic en la opción que mejor represente lo que sientes.",
+                options: [
+                    { text: "😍 ¡Muy contento y entretenido!", target: "fin", icon: "fa-face-grin-stars" },
+                    { text: "😐 Me sentí un poco cansado", target: "fin", icon: "fa-face-meh" }
+                ]
+            },
+            fin: {
+                progressText: "Fin de la Experiencia",
+                svg: svgs.finTrophy,
+                narrative: "¡La aventura en el bosque ha concluido de forma exitosa! Se han completado todas las etapas de exploración interactiva, permitiendo una experiencia de lectura compartida e inmersiva.",
+                subtext: "Puedes reiniciar el cuento para volver a escuchar la historia.",
+                options: [
+                    { text: "🔄 Jugar y escuchar otra vez", target: "inicio", icon: "fa-arrow-rotate-right" }
+                ]
+            }
+        };
+
+        function loadSystemVoices() {
+            if (typeof speechSynthesis === 'undefined') return;
+            systemVoices = speechSynthesis.getVoices();
+            
+            const voiceSelect = document.getElementById('voice-select');
+            if (!voiceSelect) return;
+            
+            voiceSelect.innerHTML = '';
+            
+            // Filtrar voces en español
+            let esVoices = systemVoices.filter(v => v.lang.startsWith('es'));
+            
+            if (esVoices.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = "";
+                opt.textContent = "Usando voz predeterminada del navegador.";
+                voiceSelect.appendChild(opt);
+                return;
+            }
+
+            // Ordenar para priorizar voces de Español Latino sobre España
+            esVoices.sort((a, b) => {
+                const aIsLatAm = !a.lang.endsWith('ES');
+                const bIsLatAm = !b.lang.endsWith('ES');
+                if (aIsLatAm && !bIsLatAm) return -1;
+                if (!bIsLatAm && aIsLatAm) return 1;
+                return 0;
+            });
+
+            esVoices.forEach(voice => {
+                const opt = document.createElement('option');
+                opt.value = voice.name;
+                
+                let origin = "Español";
+                if (voice.lang.includes('MX') || voice.name.toLowerCase().includes('mexic') || voice.lang.includes('419')) origin = "Latinoamérica / México";
+                else if (voice.lang.includes('CL') || voice.name.toLowerCase().includes('chile')) origin = "Chile";
+                else if (voice.lang.includes('CO') || voice.name.toLowerCase().includes('colombia')) origin = "Colombia";
+                else if (voice.lang.includes('AR') || voice.name.toLowerCase().includes('argentina')) origin = "Argentina";
+                else if (voice.lang.includes('ES') || voice.name.toLowerCase().includes('sabina')) origin = "España";
+                else if (voice.lang.includes('US')) origin = "Latinoamérica / EE.UU";
+                
+                opt.textContent = `${voice.name} (${origin})`;
+                
+                if (voice.lang.includes('MX') || voice.lang.includes('CL') || voice.lang.includes('419') || voice.lang.includes('CO')) {
+                    opt.selected = true;
+                }
+                
+                voiceSelect.appendChild(opt);
+            });
+        }
+
+        if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadSystemVoices;
+        }
+
+        // Actualizar la etiqueta del input slider de Pitch (Tono)
+        document.getElementById('range-pitch').addEventListener('input', (e) => {
+            document.getElementById('val-pitch').textContent = parseFloat(e.target.value).toFixed(1);
+        });
+
+        // Probar voz seleccionada al cambiar de opción
+        function testVoiceSelection() {
+            speakText("Hola, esta es mi nueva voz configurada para leer el cuento.");
+        }
+
+        // Demo expresiva
+        function playExpressiveDemo() {
+            speakText("¡Qué gran día para explorar en el bosque mágico de Leo el Oso! ¡Vamos juntos!");
+        }
+
+        function speakText(text) {
+            if (!voiceActive || !('speechSynthesis' in window)) return;
+            
+            window.speechSynthesis.cancel(); // Detener cualquier lectura previa de forma fluida
+
+            // Inyectar micro-pausas después de signos de puntuación para ritmo infantil
+            let processedText = text
+                .replace(/¡/g, "¡ ")
+                .replace(/!/g, " ! ")
+                .replace(/¿/g, "¿ ")
+                .replace(/\?/g, " ? ")
+                .replace(/\./g, " . ")
+                .replace(/,/g, " , ");
+
+            const utterance = new SpeechSynthesisUtterance(processedText);
+            
+            const voiceSelect = document.getElementById('voice-select');
+            if (voiceSelect && voiceSelect.value) {
+                const selected = systemVoices.find(v => v.name === voiceSelect.value);
+                if (selected) {
+                    utterance.voice = selected;
+                    utterance.lang = selected.lang;
+                }
+            } else {
+                const fallbackLat = systemVoices.find(v => v.lang.startsWith('es') && !v.lang.endsWith('ES'));
+                if (fallbackLat) {
+                    utterance.voice = fallbackLat;
+                } else {
+                    utterance.lang = 'es-MX';
+                }
+            }
+
+            let basePitch = parseFloat(document.getElementById('range-pitch').value);
+
+            // Ajustes expresivos de pitch (tono) y rate (velocidad) según el contexto emocional
+            if (text.includes('¡') || text.includes('!') || text.toLowerCase().includes('sí') || text.toLowerCase().includes('lupa')) {
+                utterance.pitch = basePitch * 1.15; // Más alegre
+                utterance.rate = 0.90;             // Ligeramente pausado para comprensión
+            } else if (text.includes('¿') || text.includes('?')) {
+                utterance.pitch = basePitch * 1.05; // Intrigante
+                utterance.rate = 0.85;             // Lento para dar tiempo a procesar
+            } else if (text.toLowerCase().includes('cansado') || text.toLowerCase().includes('incorrecto') || text.toLowerCase().includes('volver a intentar')) {
+                utterance.pitch = basePitch * 0.90; // Tono más empático y consolador
+                utterance.rate = 0.90;
+            } else {
+                utterance.pitch = basePitch;        // Tono amigable estándar
+                utterance.rate = 0.92;             
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function pauseSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakCurrentScene() {
+            const scene = storyData[currentSceneKey];
+            speakText(scene.narrative + ". " + scene.subtext);
+        }
+
+        function renderScene(sceneKey) {
+            currentSceneKey = sceneKey;
+            const scene = storyData[sceneKey];
+            
+            // Actualizar textos en la interfaz
+            document.getElementById('game-progress-text').innerText = scene.progressText;
+            document.getElementById('game-narrative').innerText = scene.narrative;
+            document.getElementById('game-subtext').innerText = scene.subtext;
+            
+            // Inyectar ilustración vectorial nativa (SVG)
+            const pictoContainer = document.getElementById('game-picto');
+            pictoContainer.innerHTML = scene.svg;
+
+            // Renderizar botones gigantes adaptados
+            const optionsContainer = document.getElementById('game-options');
+            optionsContainer.innerHTML = '';
+            
+            scene.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `game-btn py-5 px-6 rounded-2xl bg-white text-slate-900 border-4 border-sky-200 hover:bg-sky-50 hover:border-sky-500 transition-all font-bold text-lg md:text-xl flex items-center justify-center gap-3 shadow-md focus:outline-none focus:ring-4 focus:ring-sky-300 transform active:scale-95 duration-100`;
+                btn.innerHTML = `<i class="fa-solid ${opt.icon} text-sky-600 text-2xl"></i> ${opt.text}`;
+                
+                // Transición instantánea sin cortes robóticos de audio
+                btn.onclick = () => {
+                    selectOption(opt.target);
+                };
+                optionsContainer.appendChild(btn);
+            });
+
+            // Disparar síntesis de voz al cargar la escena de forma automática y fluida
+            if (voiceActive) {
+                setTimeout(() => {
+                    speakText(scene.narrative + ". " + scene.subtext);
+                }, 200);
+            }
+
+            // Reiniciar barrido si el modo pulsador está activo
+            if (scanningActive) {
+                startScanning();
+            }
+        }
+
+        function selectOption(target) {
+            renderScene(target);
+        }
+
+        function startGame() {
+            renderScene('capitulo1');
+        }
+
+        function toggleVoice() {
+            voiceActive = !voiceActive;
+            const btn = document.getElementById('btn-voice');
+            const lbl = document.getElementById('lbl-voice');
+            if (voiceActive) {
+                btn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200 flex items-center gap-2 transition";
+                lbl.innerText = "Voz: Activada (TTS)";
+                speakText("Voz activada");
+            } else {
+                btn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 hover:bg-rose-200 flex items-center gap-2 transition";
+                lbl.innerText = "Voz: Desactivada";
+                pauseSpeech();
+            }
+        }
+
+        function toggleScanning() {
+            scanningActive = !scanningActive;
+            const btn = document.getElementById('btn-scanning');
+            const lbl = document.getElementById('lbl-scanning');
+            
+            if (scanningActive) {
+                btn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 border border-amber-600 flex items-center gap-2 transition";
+                lbl.innerHTML = "<i class='fa-solid fa-toggle-on'></i> Modo Pulsador (Activo)";
+                startScanning();
+                speakText("Modo pulsador activado. Presiona la barra espaciadora para seleccionar tu opción.");
+            } else {
+                btn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-2 transition";
+                lbl.innerHTML = "<i class='fa-solid fa-toggle-off'></i> Modo Pulsador (Inactivo)";
+                stopScanning();
+                clearHighlights();
+            }
+        }
+
+        function startScanning() {
+            stopScanning();
+            activeScanIndex = 0;
+            
+            scanInterval = setInterval(() => {
+                const buttons = document.querySelectorAll('.game-btn');
+                if (buttons.length === 0) return;
+
+                clearHighlights();
+                
+                if (activeScanIndex >= buttons.length) {
+                    activeScanIndex = 0;
+                }
+
+                buttons[activeScanIndex].classList.add('pulsar-highlight');
+                
+                if (voiceActive && 'speechSynthesis' in window && !window.speechSynthesis.speaking) {
+                    const optionText = buttons[activeScanIndex].innerText;
+                    speakText(optionText);
+                }
+
+                activeScanIndex++;
+            }, 3000); // 3 segundos para que Benjamín pueda presionar de forma cómoda
+        }
+
+        function stopScanning() {
+            if (scanInterval) {
+                clearInterval(scanInterval);
+            }
+        }
+
+        function clearHighlights() {
+            const buttons = document.querySelectorAll('.game-btn');
+            buttons.forEach(btn => btn.classList.remove('pulsar-highlight'));
+        }
+
+        // Atajos físicos del switch (Espacio o Enter)
+        document.addEventListener('keydown', (event) => {
+            if (scanningActive && (event.code === 'Space' || event.code === 'Enter')) {
+                event.preventDefault(); // Prevenir scroll en pantalla
+                
+                const highlightedBtn = document.querySelector('.pulsar-highlight');
+                if (highlightedBtn) {
+                    highlightedBtn.click();
+                }
+            }
+        });
+
+        // Cargar todo en pantalla al iniciar el navegador
+        window.onload = () => {
+            loadSystemVoices();
+            setTimeout(loadSystemVoices, 200);
+            renderScene('inicio');
+        };
+    </script>
+</body>
+</html>
